@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 Jiyong Youn (hletrd), Xylolabs Inc.
+
+SUBSYSTEM=="npu40", KERNEL=="npu40_[0-9]*", GROUP="render", MODE="0660"
