@@ -18,7 +18,7 @@
 #endif
 #endif
 
-/* PCI match IDs (rev2 FPGA hardware) */
+/* PCI match IDs (rev2 hardware) */
 #define NPU40_PCI_VENDOR_ID		0x209FU
 #define NPU40_PCI_DEVICE_ID		0x0002U
 
@@ -103,7 +103,7 @@
 #define NPU40_DSTAT_STOPPED		BIT(6)
 #define NPU40_DSTAT_ERR_MASK		0x000F0FA8U
 
-/* Scatter-gather DMA descriptor constants (rev2 FPGA layout) */
+/* Scatter-gather DMA descriptor constants (rev2 layout) */
 #define NPU40_DMA_MAX_CHUNK		(16ULL << 20) /* 16 MiB */
 #define NPU40_DMA_DESC_SIZE		32U
 #define NPU40_DMA_DESCS_PER_PAGE	128U
