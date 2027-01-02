@@ -1033,6 +1033,11 @@ static int __init npu40_module_init(void)
 	BUILD_BUG_ON(sizeof(struct npu40_cq_op) != 16);
 	BUILD_BUG_ON(sizeof(struct npu40_cq_batch) != 528);
 	BUILD_BUG_ON(sizeof(struct npu40_sg_desc) != 32);
+	BUILD_BUG_ON(offsetof(struct npu40_sg_desc, src_l) != 0);
+	BUILD_BUG_ON(offsetof(struct npu40_sg_desc, dst_l) != 8);
+	BUILD_BUG_ON(offsetof(struct npu40_sg_desc, next_l) != 16);
+	BUILD_BUG_ON(offsetof(struct npu40_sg_desc, control) != 24);
+	BUILD_BUG_ON(offsetof(struct npu40_sg_desc, status) != 28);
 
 	ret = alloc_chrdev_region(&npu40_dev_base, 0, NPU40_MAX_DEVICES,
 				  NPU40_DRIVER_NAME);
@@ -1071,4 +1076,4 @@ module_exit(npu40_module_exit);
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Jiyong Youn <01@0101010101.com>");
 MODULE_DESCRIPTION("Open-source PCIe NPU accelerator driver");
-MODULE_VERSION("1.0.0");
+MODULE_VERSION("2.0.0");

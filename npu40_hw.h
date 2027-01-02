@@ -18,15 +18,15 @@
 #endif
 #endif
 
-/* PCI match IDs */
+/* PCI match IDs (rev2 FPGA hardware) */
 #define NPU40_PCI_VENDOR_ID		0x209FU
-#define NPU40_PCI_DEVICE_ID		0x0000U
+#define NPU40_PCI_DEVICE_ID		0x0002U
 
 /* Driver identity reported via DRIVER_INFO */
-#define NPU40_DRV_MAJOR			1U
-#define NPU40_DRV_MINOR			15U
+#define NPU40_DRV_MAJOR			2U
+#define NPU40_DRV_MINOR			0U
 #define NPU40_DRV_PATCH			0U
-#define NPU40_DRV_REV			1U
+#define NPU40_DRV_REV			2U
 
 /* Device count limits */
 #define NPU40_MAX_DEVICES		256U
@@ -103,12 +103,13 @@
 #define NPU40_DSTAT_STOPPED		BIT(6)
 #define NPU40_DSTAT_ERR_MASK		0x000F0FA8U
 
-/* Scatter-gather DMA descriptor constants */
+/* Scatter-gather DMA descriptor constants (rev2 FPGA layout) */
 #define NPU40_DMA_MAX_CHUNK		(16ULL << 20) /* 16 MiB */
 #define NPU40_DMA_DESC_SIZE		32U
 #define NPU40_DMA_DESCS_PER_PAGE	128U
-#define NPU40_DMA_DESC_NEXT_FLAGS	0x12U
+#define NPU40_DMA_DESC_NEXT_FLAGS	0x02U
 #define NPU40_DMA_DESC_NEXT_LAST	0x01U
+#define NPU40_DMA_DESC_CTRL_VALID	BIT(31)
 
 /* DMA timeout and quota defaults */
 #define NPU40_DMA_DEFAULT_MAX_BYTES	(256UL << 20)
@@ -129,14 +130,14 @@
 #define NPU40_CREG_DBG_DEP_COUNT	12U
 
 #define NPU40_CCTRL_NORMAL		0x00U
-#define NPU40_CCTRL_DIRECT_LAUNCH	0x01U
-#define NPU40_CCTRL_STOP		0x02U
-#define NPU40_CCTRL_SOFT_RESET		0x08U
-#define NPU40_CCTRL_CQ_LAUNCH		0x80U
+#define NPU40_CCTRL_STOP		0x01U
+#define NPU40_CCTRL_DIRECT_LAUNCH	0x04U
+#define NPU40_CCTRL_SOFT_RESET		0x10U
+#define NPU40_CCTRL_CQ_LAUNCH		0x40U
 
-#define NPU40_CQ_HEADER_W0		0x88U
-#define NPU40_CQ_HEADER_W1		0xC1U
-#define NPU40_CQ_TRAILER_W3		0x00U
+#define NPU40_CQ_HEADER_W0		0xA2U
+#define NPU40_CQ_HEADER_W1		0x52U
+#define NPU40_CQ_TRAILER_W3		0x02U
 
 #define NPU40_DBG_CFG_RUN		0x0U
 #define NPU40_DBG_CFG_DONE		0x2U
@@ -188,28 +189,28 @@
 #define NPU40_CORE_MASK_CL1		0x3E0U
 #define NPU40_CORE_MASK_GLOBALS		(BIT(0) | BIT(5))
 
-/* 32-byte scatter-gather descriptor in coherent DMA memory */
+/* 32-byte scatter-gather descriptor in coherent DMA memory (rev2 64-bit aligned) */
 #ifdef __KERNEL__
 struct npu40_sg_desc {
-	__le32 status;
-	__le32 control;
-	__le32 next_l;
-	__le32 next_h;
 	__le32 src_l;
 	__le32 src_h;
 	__le32 dst_l;
 	__le32 dst_h;
+	__le32 next_l;
+	__le32 next_h;
+	__le32 control;
+	__le32 status;
 } __packed __aligned(32);
 #else
 struct npu40_sg_desc {
-	uint32_t status;
-	uint32_t control;
-	uint32_t next_l;
-	uint32_t next_h;
 	uint32_t src_l;
 	uint32_t src_h;
 	uint32_t dst_l;
 	uint32_t dst_h;
+	uint32_t next_l;
+	uint32_t next_h;
+	uint32_t control;
+	uint32_t status;
 };
 #endif
 

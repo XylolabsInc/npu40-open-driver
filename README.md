@@ -10,8 +10,9 @@
 
 <h1 align="center">npu40-open-driver</h1>
 
-Out-of-tree Linux PCIe accelerator kernel driver (`GPL-2.0-only OR Apache-2.0`) for 64-bit
-little-endian systems (`x86_64`, `aarch64`, Linux 5.15 through 7.0).
+Out-of-tree Linux PCIe accelerator kernel driver (`GPL-2.0-only OR Apache-2.0`) for `npu40-r2`
+(hardware rev2, PCIe device ID `0x0002`, driver v2.0.0) on 64-bit little-endian systems
+(`x86_64`, `aarch64`, Linux 5.15 through 7.0). Rev1 hardware (`0x0000`) is unsupported.
 
 ## Build and install
 

@@ -5,7 +5,7 @@
 set -euo pipefail
 
 PACKAGE_NAME="npu40-open"
-PACKAGE_VERSION="1.0.0"
+PACKAGE_VERSION="2.0.0"
 MODULE_NAME="npu40_open"
 SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DKMS_DIR="/usr/src/${PACKAGE_NAME}-${PACKAGE_VERSION}"

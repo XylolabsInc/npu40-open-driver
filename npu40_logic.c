@@ -163,8 +163,8 @@ uint64_t npu40_dma_chunk_count(uint64_t seg_len)
 
 uint32_t npu40_dma_desc_control(uint64_t chunk_len)
 {
-	/* A full 16 MiB (0x0100_0000) chunk intentionally encodes 0. */
-	return (uint32_t)((chunk_len & 0x00FFFFFFULL) << 8);
+	/* Rev2: length in [23:0] (full 16 MiB = 0), valid tag in bit 31. */
+	return (uint32_t)(chunk_len & 0x00FFFFFFULL) | NPU40_DMA_DESC_CTRL_VALID;
 }
 
 uint32_t npu40_dma_desc_next_l(uint64_t next_dma, bool is_last)

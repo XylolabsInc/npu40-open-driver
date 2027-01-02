@@ -81,6 +81,19 @@ static void test_uapi_abi(void)
 	EXPECT_EQ_U64(sizeof(struct npu40_cq_op), 16);
 	EXPECT_EQ_U64(sizeof(struct npu40_cq_batch), 528);
 	EXPECT_EQ_U64(sizeof(struct npu40_sg_desc), 32);
+	EXPECT_EQ_U64(offsetof(struct npu40_sg_desc, src_l), 0x00);
+	EXPECT_EQ_U64(offsetof(struct npu40_sg_desc, dst_l), 0x08);
+	EXPECT_EQ_U64(offsetof(struct npu40_sg_desc, next_l), 0x10);
+	EXPECT_EQ_U64(offsetof(struct npu40_sg_desc, control), 0x18);
+	EXPECT_EQ_U64(offsetof(struct npu40_sg_desc, status), 0x1C);
+	EXPECT_EQ_U64(NPU40_PCI_DEVICE_ID, 0x0002U);
+	EXPECT_EQ_U64(NPU40_CCTRL_STOP, 0x01U);
+	EXPECT_EQ_U64(NPU40_CCTRL_DIRECT_LAUNCH, 0x04U);
+	EXPECT_EQ_U64(NPU40_CCTRL_SOFT_RESET, 0x10U);
+	EXPECT_EQ_U64(NPU40_CCTRL_CQ_LAUNCH, 0x40U);
+	EXPECT_EQ_U64(NPU40_CQ_HEADER_W0, 0xA2U);
+	EXPECT_EQ_U64(NPU40_CQ_HEADER_W1, 0x52U);
+	EXPECT_EQ_U64(NPU40_CQ_TRAILER_W3, 0x02U);
 
 	/* Exact hex ioctl codes */
 	EXPECT_EQ_U64(NPU40_IOC_DRIVER_INFO, 0x80804101U);
@@ -194,10 +207,10 @@ static void test_dma_ranges_and_math(void)
 	EXPECT_EQ_U64(npu40_dma_chunk_count(NPU40_DMA_MAX_CHUNK + 1), 2);
 	EXPECT_EQ_U64(npu40_dma_chunk_count(NPU40_DMA_MAX_CHUNK * 3), 3);
 
-	EXPECT_EQ_U64(npu40_dma_desc_control(4096), 4096U << 8);
-	EXPECT_EQ_U64(npu40_dma_desc_control(NPU40_DMA_MAX_CHUNK), 0U);
-	EXPECT_EQ_U64(npu40_dma_desc_next_l(0x123456E0ULL, false), 0x123456F2U);
-	EXPECT_EQ_U64(npu40_dma_desc_next_l(0x123456E0ULL, true), 0x13U);
+	EXPECT_EQ_U64(npu40_dma_desc_control(4096), 4096U | NPU40_DMA_DESC_CTRL_VALID);
+	EXPECT_EQ_U64(npu40_dma_desc_control(NPU40_DMA_MAX_CHUNK), NPU40_DMA_DESC_CTRL_VALID);
+	EXPECT_EQ_U64(npu40_dma_desc_next_l(0x123456E0ULL, false), 0x123456E2U);
+	EXPECT_EQ_U64(npu40_dma_desc_next_l(0x123456E0ULL, true), 0x03U);
 
 	/* Timeout and quota arithmetic */
 	EXPECT_EQ_U64(npu40_dma_irq_timeout_ms(4096), 5000U);
