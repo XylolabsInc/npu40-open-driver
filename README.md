@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only -->
+<!-- SPDX-License-Identifier: GPL-2.0-only OR Apache-2.0 -->
 <!-- Copyright (c) 2026 Jiyong Youn (hletrd), Xylolabs Inc. -->
 
 <p align="center">
@@ -10,7 +10,7 @@
 
 <h1 align="center">npu40-open-driver</h1>
 
-Out-of-tree Linux PCIe accelerator kernel driver (`GPL-2.0-only`) for 64-bit
+Out-of-tree Linux PCIe accelerator kernel driver (`GPL-2.0-only OR Apache-2.0`) for 64-bit
 little-endian systems (`x86_64`, `aarch64`, Linux 5.15 through 7.0).
 
 ## Build and install
@@ -38,4 +38,4 @@ interfaces are documented in the
 
 ## License
 
-GPL-2.0-only. See [LICENSE](LICENSE). Copyright (c) 2026 Jiyong Youn (hletrd), Xylolabs Inc.
+Licensed under GPL-2.0-only OR Apache-2.0, at your choice: [Apache-2.0](LICENSE-APACHE-2.0), [GPL-2.0](LICENSE-GPL-2.0). Copyright (c) 2026 Jiyong Youn (hletrd), Xylolabs Inc.
